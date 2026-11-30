@@ -3111,6 +3111,7 @@
                     <option value="THCS">THCS (lớp 6–9)</option>
                     <option value="THPT">THPT (lớp 10–12)</option>
                   </select>
+                  <span id="regLevelNote" hidden style="font-size:11.5px; color:var(--text-dim);"></span>
                   <span class="error-msg" id="err_regLevel"></span>
                 </div>
                 <div class="field-group">
@@ -4099,7 +4100,7 @@
           titleHtml: "DRONE<br>SOCCER",
           mascotUrl: LINH_VAT_DRONE_URL,
           mascotAlt: "Linh vật bảng Drone Soccer FAnRoC 2026–2027",
-          desc: "Với bảng Drone Soccer, học sinh hóa thân thành các phi công, thi đấu trên phần mềm mô phỏng ở vòng cơ sở và bằng thiết bị thật tại CKTQ (THCS & THPT).",
+          desc: "Drone Soccer: vòng loại và chung kết cấp trường thi trên phần mềm mô phỏng; đội Nhất bảng THCS và đội Nhất bảng THPT đại diện trường tham thi lái thiết bị thật tại Chung kết toàn quốc; cấp Tiểu học thi đến Chung kết cấp trường.",
           chips: ["Lớp 3–12", "Nội bộ FPT Schools", "3–4 HS/đội"]
         }
       ];
@@ -4424,10 +4425,11 @@
           return `
             <h3 class="detail-tab-heading">Giới thiệu nhiệm vụ bảng Drone Soccer</h3>
             <ul class="detail-list">
-              <li><strong>Trải nghiệm phi công:</strong> Học sinh hóa thân thành phi công điều khiển bóng drone trên môi trường <strong>mô phỏng 3D</strong> (dùng ở vòng cơ sở) và <strong>thiết bị thực tế</strong> (dùng tại <strong>CKTQ</strong>).</li>
-              <li><strong>Đối tượng lớp 3–12 (Hạng mục Nội bộ FPT Schools):</strong>
-                <br>• <strong>Vòng cơ sở (vòng loại và Chung kết cơ sở):</strong> Tiểu học (lớp 3–5), THCS (lớp 6–9) và THPT (lớp 10–12) đều thi đấu thể thức <strong>Mô phỏng</strong> (trên <strong>phần mềm mô phỏng</strong>).
-                <br>• <strong>CKTQ:</strong> Chỉ đội nhất bảng <strong>THCS</strong> và đội nhất bảng <strong>THPT</strong> thi đấu thể thức <strong>Thiết bị thật</strong> (khối Tiểu học kết thúc tại Chung kết cơ sở).
+              <li><strong>Trải nghiệm phi công:</strong> Học sinh hóa thân thành các phi công nhí, rèn kỹ năng điều khiển bóng drone. Vòng loại và Chung kết cấp trường thi trên <strong>phần mềm mô phỏng</strong> ở cả ba cấp học (Tiểu học, THCS, THPT). Đội Nhất bảng <strong>THCS</strong> và đội Nhất bảng <strong>THPT</strong> đại diện trường tham thi lái <strong>thiết bị thật</strong> tại Chung kết toàn quốc.</li>
+              <li><strong>Hình thức theo cấp học (Hạng mục Nội bộ FPT Schools):</strong>
+                <br>• <strong>Tiểu học (lớp 3–5):</strong> Mô phỏng (đến Chung kết cấp trường).
+                <br>• <strong>THCS (lớp 6–9):</strong> Mô phỏng ở cấp trường, thiết bị thật ở Chung kết toàn quốc nếu là đội Nhất.
+                <br>• <strong>THPT (lớp 10–12):</strong> Mô phỏng ở cấp trường, thiết bị thật ở Chung kết toàn quốc nếu là đội Nhất.
               </li>
               <li><strong>Quy mô đội thi:</strong> Mỗi đội gồm <strong>3–4 học sinh</strong> và tối đa <strong>1 mentor</strong>.</li>
             </ul>
@@ -4438,29 +4440,28 @@
           return `
             <h3 class="detail-tab-heading">Luật thi đấu bảng Drone Soccer</h3>
             <div class="drone-subtoggle" role="tablist" aria-label="Chọn thể thức Drone Soccer">
-              <button type="button" class="drone-subtoggle-btn ${isSim ? "active" : ""}" data-drone-sub="sim" role="tab" aria-selected="${isSim}">Phần mềm mô phỏng (Vòng cơ sở · Tất cả các khối)</button>
-              <button type="button" class="drone-subtoggle-btn ${!isSim ? "active" : ""}" data-drone-sub="real" role="tab" aria-selected="${!isSim}">Thiết bị thật (CKTQ · THCS &amp; THPT)</button>
+              <button type="button" class="drone-subtoggle-btn ${isSim ? "active" : ""}" data-drone-sub="sim" role="tab" aria-selected="${isSim}">Cấp trường · Mô phỏng</button>
+              <button type="button" class="drone-subtoggle-btn ${!isSim ? "active" : ""}" data-drone-sub="real" role="tab" aria-selected="${!isSim}">Chung kết toàn quốc · Thiết bị thật</button>
             </div>
 
             ${isSim ? `
               <div class="drone-format-col is-sim">
-                <h4>Phần mềm mô phỏng (Vòng cơ sở · Tiểu học, THCS &amp; THPT)</h4>
+                <h4>Cấp trường · Mô phỏng</h4>
                 <ul class="detail-list" style="font-size:14px;">
-                  <li><strong>Thể thức BO3:</strong> Tối đa 3 hiệp × 3 phút/hiệp (nghỉ tối đa 2 phút giữa các hiệp).</li>
-                  <li><strong>Đối kháng trực tiếp 1v1:</strong> 1 thí sinh đấu với 1 Bot NPC.</li>
-                  <li><strong>Hòa sau 3 hiệp:</strong> Đấu hiệp phụ 1 phút (không reset điểm).</li>
-                  <li><strong>Tiếp tục hòa:</strong> Loạt luân lưu 1v1 (15 giây/lượt).</li>
-                  <li><strong>Khối THCS &amp; THPT ở vòng mô phỏng:</strong> <em>[cần bổ sung: thể thức đối kháng trên phần mềm mô phỏng cho THCS &amp; THPT nếu khác Tiểu học]</em>.</li>
+                  <li><strong>Phạm vi &amp; nền tảng:</strong> Vòng loại và chung kết cấp trường thi trên nền tảng <strong>mô phỏng 3D</strong>, mỗi cấp học thi riêng.</li>
+                  <li><strong>Thể thức thi đấu:</strong> Thi với Bot NPC (mỗi lượt một thí sinh đấu 1×1 với Bot NPC) hoặc đối kháng theo thể thức <strong>BO3</strong> (tối đa 3 hiệp, mỗi hiệp 3 phút, thắng trước 2 hiệp thì thắng trận; hòa thì hiệp phụ 1 phút rồi luân lưu penalty 1v1, 15 giây).</li>
+                  <li><strong>Cơ cấu đội thi:</strong> <strong>03 học sinh</strong> thi đấu chính thức mỗi trận, <strong>01 dự bị</strong>, <strong>01 HLV/đội</strong>.</li>
+                  <li><strong>Đi tiếp:</strong> Đội Nhất bảng <strong>THCS</strong> và đội Nhất bảng <strong>THPT</strong> đại diện trường tham thi Chung kết toàn quốc; <strong>Tiểu học</strong> dừng ở Chung kết cấp trường.</li>
                 </ul>
               </div>
             ` : `
               <div class="drone-format-col is-real">
-                <h4>Thiết bị thật (CKTQ · Nhất THCS &amp; Nhất THPT)</h4>
+                <h4>Chung kết toàn quốc · Thiết bị thật</h4>
                 <ul class="detail-list" style="font-size:14px;">
-                  <li><strong>Đối kháng 3×3:</strong> Dùng Drone Class 20 trong lồng lưới kín.</li>
-                  <li><strong>Thể thức BO3:</strong> Tối đa 3 hiệp × 3 phút/hiệp (nghỉ 3 phút giữa các hiệp).</li>
-                  <li><strong>Hòa hiệp đấu:</strong> Hiệp phụ 1 phút (Bàn thắng vàng).</li>
-                  <li><strong>Tiếp tục hòa:</strong> Loạt luân lưu 1v1 (15 giây/lượt).</li>
+                  <li><strong>Đối tượng tham thi:</strong> Chỉ dành cho đội Nhất bảng <strong>THCS</strong> và đội Nhất bảng <strong>THPT</strong> của trường.</li>
+                  <li><strong>Đối kháng 3×3:</strong> Các đội đối kháng 3×3 bằng <strong>Drone Class 20</strong> trong lồng lưới kín, một trận tối đa 3 hiệp, mỗi hiệp 3 phút.</li>
+                  <li><strong>Vị trí &amp; điều hành:</strong> 03 vị trí thi đấu gồm <strong>Tiền đạo (Striker)</strong>, <strong>Thủ môn (Keeper)</strong>, <strong>Trung vệ (Sweeper)</strong>; cử <strong>01 đội trưởng</strong> làm việc với trọng tài.</li>
+                  <li><strong>Thành phần đội:</strong> Thành phần đội giữ nguyên so với lúc đăng ký.</li>
                 </ul>
               </div>
             `}
@@ -4468,11 +4469,11 @@
             <div class="drone-extra-grid">
               <div class="drone-extra-box">
                 <h4>Thiết bị và tài khoản</h4>
-                <p>Drone Class 20 (bóng bảo vệ đường kính ≤ 20cm, trọng lượng tối đa 150g); tay cầm và pin sạc do đội thi hoặc điểm thi chuẩn bị theo quy định BTC; tài khoản thi đấu phần mềm mô phỏng do BTC cấp.</p>
+                <p>Vòng loại và Chung kết cấp trường thi trên phần mềm mô phỏng bằng tài khoản do BTC cấp, mỗi tài khoản dành cho 1 người chơi. Drone Class 20 chỉ sử dụng ở Chung kết toàn quốc và do BTC cung cấp.</p>
               </div>
               <div class="drone-extra-box">
-                <h4>An toàn</h4>
-                <p>Tuân thủ nghiêm ngặt quy tắc an toàn bay trong lồng lưới kín, đeo kính bảo hộ theo quy định của BTC và chỉ cất cánh khi có hiệu lệnh của trọng tài.</p>
+                <h4>An toàn (khi thi thiết bị thật ở Chung kết toàn quốc)</h4>
+                <p>Drone Class 20 nặng dưới 250g, bay trong lồng lưới kín, thí sinh và trọng tài đeo kính bảo hộ, pin LiPo sạc tại trạm có người giám sát.</p>
               </div>
             </div>
           `;
@@ -4481,11 +4482,11 @@
           return `
             <h3 class="detail-tab-heading">Thể lệ bảng Drone Soccer</h3>
             <ul class="detail-list">
-              <li><strong>Quy tắc chung:</strong> Áp dụng tương tự bảng Robotics (thành viên cùng trường, cùng cấp học, không thi vượt cấp, danh sách cố định; 1 học sinh = 1 bài dự thi = 1 đội = 1 bảng thi).</li>
-              <li><strong>Vòng cơ sở – Mô phỏng (Tiểu học, THCS &amp; THPT):</strong> Áp dụng chung cho cả ba khối: tối đa <strong>03 thành viên</strong> thi đấu chính thức/trận, <strong>01 dự bị</strong>, <strong>01 HLV/đội</strong>.</li>
-              <li><strong>Chung kết toàn quốc – Thiết bị thật (THCS &amp; THPT):</strong> Chỉ áp dụng cho đội nhất bảng <strong>THCS</strong> và đội nhất bảng <strong>THPT</strong> vào <strong>CKTQ</strong>; các vị trí này chỉ áp dụng ở <strong>CKTQ</strong>: 03 vị trí chính thức gồm <strong>Tiền đạo (Striker)</strong>, <strong>Thủ môn (Keeper)</strong>, <strong>Trung vệ (Sweeper)</strong>; cử <strong>01 đội trưởng</strong> làm việc với trọng tài.</li>
+              <li><strong>Quy định chung:</strong> Thành viên cùng trường, cùng cấp học (không thi vượt cấp), thành phần cố định xuyên suốt mùa giải; mỗi học sinh chỉ thuộc 01 đội và 01 bảng thi; tối đa <strong>01 mentor</strong> không trực tiếp điều khiển thiết bị.</li>
+              <li><strong>Thiết bị và tài khoản:</strong> Vòng loại và Chung kết cấp trường thi trên <strong>phần mềm mô phỏng</strong> bằng tài khoản do BTC cấp, mỗi tài khoản dành cho 1 người chơi. <strong>Drone Class 20</strong> chỉ sử dụng ở Chung kết toàn quốc và do BTC cung cấp.</li>
+              <li><strong>An toàn (áp dụng khi thi thiết bị thật ở Chung kết toàn quốc):</strong> Drone Class 20 nặng dưới 250g, bay trong lồng lưới kín, thí sinh và trọng tài đeo kính bảo hộ, pin LiPo sạc tại trạm có người giám sát.</li>
               <li><strong>Số lượng đội mỗi trường:</strong> Do BTC cơ sở quy định theo hạng mục Nội bộ FPT Schools.</li>
-              <li><strong>Tuyển chọn vào CKTQ:</strong> Vòng loại và Chung kết cơ sở đều thi trên <strong>phần mềm mô phỏng</strong>; nhất Chung kết cơ sở khối <strong>THCS</strong> và nhất Chung kết cơ sở khối <strong>THPT</strong> tiến vào <strong>CKTQ</strong> và thi bằng <strong>thiết bị thật</strong>; khối <strong>Tiểu học</strong> kết thúc tại Chung kết cơ sở.</li>
+              <li><strong>Đi tiếp Chung kết toàn quốc:</strong> Đội Nhất bảng <strong>THCS</strong> và đội Nhất bảng <strong>THPT</strong> của trường đại diện trường tham thi lái <strong>thiết bị thật</strong> tại Chung kết toàn quốc; cấp <strong>Tiểu học</strong> thi đến Chung kết cấp trường.</li>
             </ul>
           `;
         }
@@ -4496,23 +4497,23 @@
           <div class="rule-qr-grid two-cols" style="margin-top:0;">
             <div class="qr-rule-card">
               <div class="qr-rule-info">
-                <strong style="display:block; color:#fff; font-size:15.5px; margin-bottom:6px;">Luật thi đấu Phần mềm mô phỏng (PDF)</strong>
-                <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">Áp dụng cho Vòng loại và Chung kết cơ sở tất cả các khối (Nội bộ FPT Schools).</p>
+                <strong style="display:block; color:#fff; font-size:15.5px; margin-bottom:6px;">Luật Drone Soccer – Mô phỏng (cấp trường)</strong>
+                <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">Áp dụng cho vòng loại và Chung kết cấp trường (Tiểu học, THCS &amp; THPT).</p>
                 <a href="${RULE_URL_DRONE_SIM}" target="_blank" rel="noopener noreferrer" class="btn btn-board-orange">Xem luật đấu chi tiết ↗</a>
               </div>
               <div class="qr-box">
-                ${renderQrSvg(fullSimUrl, "Mã QR luật thi đấu Drone Soccer Phần mềm mô phỏng")}
-                <span class="qr-caption">QR Phần mềm mô phỏng</span>
+                ${renderQrSvg(fullSimUrl, "Mã QR Luật Drone Soccer – Mô phỏng (cấp trường)")}
+                <span class="qr-caption">QR Mô phỏng</span>
               </div>
             </div>
             <div class="qr-rule-card">
               <div class="qr-rule-info">
-                <strong style="display:block; color:#fff; font-size:15.5px; margin-bottom:6px;">Luật thi đấu Thiết bị thật (PDF)</strong>
-                <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">Áp dụng tại CKTQ cho đội nhất Chung kết cơ sở khối THCS &amp; THPT (Nội bộ FPT Schools).</p>
+                <strong style="display:block; color:#fff; font-size:15.5px; margin-bottom:6px;">Luật Drone Soccer – Thiết bị thật (Chung kết toàn quốc)</strong>
+                <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">Áp dụng tại Chung kết toàn quốc cho đội Nhất bảng THCS &amp; THPT.</p>
                 <a href="${RULE_URL_DRONE_REAL}" target="_blank" rel="noopener noreferrer" class="btn btn-board-orange">Xem luật đấu chi tiết ↗</a>
               </div>
               <div class="qr-box">
-                ${renderQrSvg(fullRealUrl, "Mã QR luật thi đấu Drone Soccer Thiết bị thật")}
+                ${renderQrSvg(fullRealUrl, "Mã QR Luật Drone Soccer – Thiết bị thật (Chung kết toàn quốc)")}
                 <span class="qr-caption">QR Thiết bị thật</span>
               </div>
             </div>
@@ -5326,26 +5327,10 @@
         teamsList
           .filter((t) => t.board === sheetBoard)
           .forEach((team) => {
-            const sampleClass = (team.captain && team.captain.class) || ((team.members && team.members[0] && team.members[0].class) || "");
-            const sampleMatch = String(sampleClass || "").toUpperCase().match(/^(\d+)/);
-            const sampleGrade = sampleMatch ? Number(sampleMatch[1]) : NaN;
-            const inferredFromClass = (sampleGrade >= 3 && sampleGrade <= 5)
-              ? "Tiểu học"
-              : (sampleGrade >= 6 && sampleGrade <= 9)
-                ? "THCS"
-                : (sampleGrade >= 10 && sampleGrade <= 12)
-                  ? "THPT"
-                  : "";
-            const level = team.level || inferredFromClass || (isDrone ? "" : "THCS");
-            const formatStr = isDrone
-              ? (level === "Tiểu học"
-                  ? "Phần mềm mô phỏng (Vòng cơ sở)"
-                  : (level === "THCS" || level === "THPT")
-                    ? "Phần mềm mô phỏng (Vòng cơ sở) · Thiết bị thật (CKTQ)"
-                    : "Phần mềm mô phỏng (Vòng cơ sở)")
-              : "—";
+            const level = team.level || (isDrone ? "Tiểu học" : "THCS");
+            const formatStr = isDrone ? "Mô phỏng" : "—";
             const boardLabel = isDrone
-              ? `Drone Soccer – ${level || "Chưa rõ cấp"} – Nội bộ (FPT) – ${formatStr}`
+              ? `Drone Soccer – ${level} – Nội bộ (FPT) – Mô phỏng`
               : "Robotics – THCS – Nội bộ (FPT)";
             const regTime = team.submittedAt || formatVietnamTimestamp();
             const regCode = team.code || "";
@@ -5645,6 +5630,7 @@
       const regProvince = document.getElementById("regProvince");
       const regLevelLocked = document.getElementById("regLevelLocked");
       const regLevel = document.getElementById("regLevel");
+      const regLevelNote = document.getElementById("regLevelNote");
       const regFormatDisplay = document.getElementById("regFormatDisplay");
       const regBoard = document.getElementById("regBoard");
       const coachName = document.getElementById("coachName");
@@ -5859,14 +5845,20 @@
           regBoard.value = "Robotics";
           regFormatDisplay.textContent = "Robotics · Hạng mục Nội bộ";
           regFormatDisplay.classList.add("is-cyan");
-        } else if (lvl === "Tiểu học") {
-          regBoard.value = "Drone Soccer (Phần mềm mô phỏng – Vòng cơ sở)";
-          regFormatDisplay.textContent = "Drone Soccer · Phần mềm mô phỏng (Vòng cơ sở) · Nội bộ";
-          regFormatDisplay.classList.remove("is-cyan");
+          if (regLevelNote) {
+            regLevelNote.hidden = true;
+            regLevelNote.textContent = "";
+          }
         } else {
-          regBoard.value = "Drone Soccer (Phần mềm mô phỏng vòng cơ sở · Thiết bị thật CKTQ)";
-          regFormatDisplay.textContent = "Drone Soccer · Phần mềm mô phỏng (Vòng cơ sở) · Thiết bị thật (CKTQ) · Nội bộ";
+          regBoard.value = "Drone Soccer (Mô phỏng)";
+          regFormatDisplay.textContent = "Mô phỏng (vòng loại và chung kết cấp trường)";
           regFormatDisplay.classList.remove("is-cyan");
+          if (regLevelNote) {
+            regLevelNote.hidden = false;
+            regLevelNote.textContent = lvl === "Tiểu học"
+              ? "Cấp Tiểu học thi đến Chung kết cấp trường."
+              : "Đội Nhất bảng này sẽ đại diện trường lái thiết bị thật tại Chung kết toàn quốc.";
+          }
         }
       }
 
@@ -6091,7 +6083,7 @@
         const rec = buildRecordFromState(st);
         const boardLabel = activeRegBoard === "robotics"
           ? "Robotics · THCS · Nội bộ"
-          : `Drone Soccer · ${st.level} · ${st.level === "Tiểu học" ? "Phần mềm mô phỏng (Vòng cơ sở)" : "Phần mềm mô phỏng (Vòng cơ sở) · Thiết bị thật (CKTQ)"} · Nội bộ`;
+          : `Drone Soccer · ${st.level} · Mô phỏng (vòng loại và chung kết cấp trường) · Nội bộ`;
         regPreviewBox.innerHTML = `
           <div class="reg-summary-item" style="border-color:rgba(34,211,238,0.34);">
             <strong style="color:var(--cyan);">Đội thi:</strong> ${escapeHtml(rec.teamName || "—")}
