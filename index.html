@@ -3172,7 +3172,8 @@
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="capGrade">Lớp <span class="req">*</span></label>
-                  <select class="input-dark" id="capGrade" required></select>
+                  <input class="input-dark" id="capGrade" type="text" maxlength="8" autocapitalize="characters" placeholder="Ví dụ: 8A1" required />
+                  <span id="capGradeHint" style="font-size:11.5px; color:var(--text-dim);">Khối 6–9, ví dụ 8A1</span>
                   <span class="error-msg" id="err_capGrade"></span>
                 </div>
                 <div class="field-group">
@@ -4098,7 +4099,7 @@
           titleHtml: "DRONE<br>SOCCER",
           mascotUrl: LINH_VAT_DRONE_URL,
           mascotAlt: "Linh vật bảng Drone Soccer FAnRoC 2026–2027",
-          desc: "Với bảng Drone Soccer, học sinh được hóa thân thành các phi công nhí, rèn kỹ năng điều khiển trên môi trường mô phỏng và cả thiết bị thực tế.",
+          desc: "Với bảng Drone Soccer, học sinh hóa thân thành các phi công, thi đấu trên phần mềm mô phỏng ở vòng cơ sở và bằng thiết bị thật tại CKTQ (THCS & THPT).",
           chips: ["Lớp 3–12", "Nội bộ FPT Schools", "3–4 HS/đội"]
         }
       ];
@@ -4423,10 +4424,10 @@
           return `
             <h3 class="detail-tab-heading">Giới thiệu nhiệm vụ bảng Drone Soccer</h3>
             <ul class="detail-list">
-              <li><strong>Trải nghiệm phi công:</strong> Học sinh hóa thân thành phi công điều khiển bóng drone trên môi trường <strong>mô phỏng 3D</strong> và <strong>thiết bị thực tế</strong>.</li>
+              <li><strong>Trải nghiệm phi công:</strong> Học sinh hóa thân thành phi công điều khiển bóng drone trên môi trường <strong>mô phỏng 3D</strong> (dùng ở vòng cơ sở) và <strong>thiết bị thực tế</strong> (dùng tại <strong>CKTQ</strong>).</li>
               <li><strong>Đối tượng lớp 3–12 (Hạng mục Nội bộ FPT Schools):</strong>
-                <br>• <strong>Tiểu học (lớp 3–5):</strong> Thi đấu thể thức <strong>Mô phỏng</strong>.
-                <br>• <strong>THCS (lớp 6–9) &amp; THPT (lớp 10–12):</strong> Thi đấu thể thức <strong>Thiết bị thật</strong>.
+                <br>• <strong>Vòng cơ sở (vòng loại và Chung kết cơ sở):</strong> Tiểu học (lớp 3–5), THCS (lớp 6–9) và THPT (lớp 10–12) đều thi đấu thể thức <strong>Mô phỏng</strong> (trên <strong>phần mềm mô phỏng</strong>).
+                <br>• <strong>CKTQ:</strong> Chỉ đội nhất bảng <strong>THCS</strong> và đội nhất bảng <strong>THPT</strong> thi đấu thể thức <strong>Thiết bị thật</strong> (khối Tiểu học kết thúc tại Chung kết cơ sở).
               </li>
               <li><strong>Quy mô đội thi:</strong> Mỗi đội gồm <strong>3–4 học sinh</strong> và tối đa <strong>1 mentor</strong>.</li>
             </ul>
@@ -4437,23 +4438,24 @@
           return `
             <h3 class="detail-tab-heading">Luật thi đấu bảng Drone Soccer</h3>
             <div class="drone-subtoggle" role="tablist" aria-label="Chọn thể thức Drone Soccer">
-              <button type="button" class="drone-subtoggle-btn ${isSim ? "active" : ""}" data-drone-sub="sim" role="tab" aria-selected="${isSim}">Mô phỏng (Tiểu học)</button>
-              <button type="button" class="drone-subtoggle-btn ${!isSim ? "active" : ""}" data-drone-sub="real" role="tab" aria-selected="${!isSim}">Thiết bị thật (THCS &amp; THPT)</button>
+              <button type="button" class="drone-subtoggle-btn ${isSim ? "active" : ""}" data-drone-sub="sim" role="tab" aria-selected="${isSim}">Phần mềm mô phỏng (Vòng cơ sở · Tất cả các khối)</button>
+              <button type="button" class="drone-subtoggle-btn ${!isSim ? "active" : ""}" data-drone-sub="real" role="tab" aria-selected="${!isSim}">Thiết bị thật (CKTQ · THCS &amp; THPT)</button>
             </div>
 
             ${isSim ? `
               <div class="drone-format-col is-sim">
-                <h4>Mô phỏng</h4>
+                <h4>Phần mềm mô phỏng (Vòng cơ sở · Tiểu học, THCS &amp; THPT)</h4>
                 <ul class="detail-list" style="font-size:14px;">
                   <li><strong>Thể thức BO3:</strong> Tối đa 3 hiệp × 3 phút/hiệp (nghỉ tối đa 2 phút giữa các hiệp).</li>
                   <li><strong>Đối kháng trực tiếp 1v1:</strong> 1 thí sinh đấu với 1 Bot NPC.</li>
                   <li><strong>Hòa sau 3 hiệp:</strong> Đấu hiệp phụ 1 phút (không reset điểm).</li>
                   <li><strong>Tiếp tục hòa:</strong> Loạt luân lưu 1v1 (15 giây/lượt).</li>
+                  <li><strong>Khối THCS &amp; THPT ở vòng mô phỏng:</strong> <em>[cần bổ sung: thể thức đối kháng trên phần mềm mô phỏng cho THCS &amp; THPT nếu khác Tiểu học]</em>.</li>
                 </ul>
               </div>
             ` : `
               <div class="drone-format-col is-real">
-                <h4>Thiết bị thật</h4>
+                <h4>Thiết bị thật (CKTQ · Nhất THCS &amp; Nhất THPT)</h4>
                 <ul class="detail-list" style="font-size:14px;">
                   <li><strong>Đối kháng 3×3:</strong> Dùng Drone Class 20 trong lồng lưới kín.</li>
                   <li><strong>Thể thức BO3:</strong> Tối đa 3 hiệp × 3 phút/hiệp (nghỉ 3 phút giữa các hiệp).</li>
@@ -4480,10 +4482,10 @@
             <h3 class="detail-tab-heading">Thể lệ bảng Drone Soccer</h3>
             <ul class="detail-list">
               <li><strong>Quy tắc chung:</strong> Áp dụng tương tự bảng Robotics (thành viên cùng trường, cùng cấp học, không thi vượt cấp, danh sách cố định; 1 học sinh = 1 bài dự thi = 1 đội = 1 bảng thi).</li>
-              <li><strong>Bảng Mô phỏng (Tiểu học):</strong> Tối đa <strong>03 thành viên</strong> thi đấu chính thức/trận, <strong>01 dự bị</strong>, <strong>01 HLV/đội</strong>.</li>
-              <li><strong>Bảng Thiết bị thật (THCS &amp; THPT):</strong> 03 vị trí chính thức gồm <strong>Tiền đạo (Striker)</strong>, <strong>Thủ môn (Keeper)</strong>, <strong>Trung vệ (Sweeper)</strong>; cử <strong>01 đội trưởng</strong> làm việc với trọng tài.</li>
+              <li><strong>Vòng cơ sở – Mô phỏng (Tiểu học, THCS &amp; THPT):</strong> Áp dụng chung cho cả ba khối: tối đa <strong>03 thành viên</strong> thi đấu chính thức/trận, <strong>01 dự bị</strong>, <strong>01 HLV/đội</strong>.</li>
+              <li><strong>Chung kết toàn quốc – Thiết bị thật (THCS &amp; THPT):</strong> Chỉ áp dụng cho đội nhất bảng <strong>THCS</strong> và đội nhất bảng <strong>THPT</strong> vào <strong>CKTQ</strong>; các vị trí này chỉ áp dụng ở <strong>CKTQ</strong>: 03 vị trí chính thức gồm <strong>Tiền đạo (Striker)</strong>, <strong>Thủ môn (Keeper)</strong>, <strong>Trung vệ (Sweeper)</strong>; cử <strong>01 đội trưởng</strong> làm việc với trọng tài.</li>
               <li><strong>Số lượng đội mỗi trường:</strong> Do BTC cơ sở quy định theo hạng mục Nội bộ FPT Schools.</li>
-              <li><strong>Tuyển chọn vào CKTQ:</strong> Nhất Chung kết cơ sở khối <strong>THCS &amp; THPT</strong> tiến vào CKTQ; khối <strong>Tiểu học</strong> kết thúc tại Chung kết cơ sở.</li>
+              <li><strong>Tuyển chọn vào CKTQ:</strong> Vòng loại và Chung kết cơ sở đều thi trên <strong>phần mềm mô phỏng</strong>; nhất Chung kết cơ sở khối <strong>THCS</strong> và nhất Chung kết cơ sở khối <strong>THPT</strong> tiến vào <strong>CKTQ</strong> và thi bằng <strong>thiết bị thật</strong>; khối <strong>Tiểu học</strong> kết thúc tại Chung kết cơ sở.</li>
             </ul>
           `;
         }
@@ -4494,19 +4496,19 @@
           <div class="rule-qr-grid two-cols" style="margin-top:0;">
             <div class="qr-rule-card">
               <div class="qr-rule-info">
-                <strong style="display:block; color:#fff; font-size:15.5px; margin-bottom:6px;">Luật thi đấu Mô phỏng (PDF)</strong>
-                <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">Áp dụng cho khối Tiểu học (Nội bộ FPT Schools).</p>
+                <strong style="display:block; color:#fff; font-size:15.5px; margin-bottom:6px;">Luật thi đấu Phần mềm mô phỏng (PDF)</strong>
+                <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">Áp dụng cho Vòng loại và Chung kết cơ sở tất cả các khối (Nội bộ FPT Schools).</p>
                 <a href="${RULE_URL_DRONE_SIM}" target="_blank" rel="noopener noreferrer" class="btn btn-board-orange">Xem luật đấu chi tiết ↗</a>
               </div>
               <div class="qr-box">
-                ${renderQrSvg(fullSimUrl, "Mã QR luật thi đấu Drone Soccer Mô phỏng")}
-                <span class="qr-caption">QR Mô phỏng</span>
+                ${renderQrSvg(fullSimUrl, "Mã QR luật thi đấu Drone Soccer Phần mềm mô phỏng")}
+                <span class="qr-caption">QR Phần mềm mô phỏng</span>
               </div>
             </div>
             <div class="qr-rule-card">
               <div class="qr-rule-info">
                 <strong style="display:block; color:#fff; font-size:15.5px; margin-bottom:6px;">Luật thi đấu Thiết bị thật (PDF)</strong>
-                <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">Áp dụng cho khối THCS &amp; THPT (Nội bộ FPT Schools).</p>
+                <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">Áp dụng tại CKTQ cho đội nhất Chung kết cơ sở khối THCS &amp; THPT (Nội bộ FPT Schools).</p>
                 <a href="${RULE_URL_DRONE_REAL}" target="_blank" rel="noopener noreferrer" class="btn btn-board-orange">Xem luật đấu chi tiết ↗</a>
               </div>
               <div class="qr-box">
@@ -5324,12 +5326,26 @@
         teamsList
           .filter((t) => t.board === sheetBoard)
           .forEach((team) => {
-            const level = team.level || (isDrone ? "Tiểu học" : "THCS");
+            const sampleClass = (team.captain && team.captain.class) || ((team.members && team.members[0] && team.members[0].class) || "");
+            const sampleMatch = String(sampleClass || "").toUpperCase().match(/^(\d+)/);
+            const sampleGrade = sampleMatch ? Number(sampleMatch[1]) : NaN;
+            const inferredFromClass = (sampleGrade >= 3 && sampleGrade <= 5)
+              ? "Tiểu học"
+              : (sampleGrade >= 6 && sampleGrade <= 9)
+                ? "THCS"
+                : (sampleGrade >= 10 && sampleGrade <= 12)
+                  ? "THPT"
+                  : "";
+            const level = team.level || inferredFromClass || (isDrone ? "" : "THCS");
             const formatStr = isDrone
-              ? (level === "Tiểu học" ? "Mô phỏng" : "Thiết bị thật")
+              ? (level === "Tiểu học"
+                  ? "Phần mềm mô phỏng (Vòng cơ sở)"
+                  : (level === "THCS" || level === "THPT")
+                    ? "Phần mềm mô phỏng (Vòng cơ sở) · Thiết bị thật (CKTQ)"
+                    : "Phần mềm mô phỏng (Vòng cơ sở)")
               : "—";
             const boardLabel = isDrone
-              ? `Drone Soccer – ${level} – Nội bộ (FPT) – ${formatStr}`
+              ? `Drone Soccer – ${level || "Chưa rõ cấp"} – Nội bộ (FPT) – ${formatStr}`
               : "Robotics – THCS – Nội bộ (FPT)";
             const regTime = team.submittedAt || formatVietnamTimestamp();
             const regCode = team.code || "";
@@ -5374,18 +5390,18 @@
 
       function createSheetFromAoA(XLSXLib, aoa) {
         const ws = XLSXLib.utils.aoa_to_sheet(aoa);
-        // Ép kiểu chuỗi cho cột Ngày sinh (index 6) và Số điện thoại (index 8) từ dòng dữ liệu thứ 5 (r >= 4)
+        // Ép kiểu chuỗi cho cột Ngày sinh (index 6), Lớp (index 7) và Số điện thoại (index 8) từ dòng dữ liệu thứ 5 (r >= 4)
         for (let r = 4; r < aoa.length; r += 1) {
-          [6, 8].forEach((c) => {
+          [6, 7, 8].forEach((c) => {
             const addr = XLSXLib.utils.encode_cell({ r, c });
             const rawVal = aoa[r][c] == null ? "" : String(aoa[r][c]);
             ws[addr] = { t: "s", v: rawVal };
           });
         }
         ws["!cols"] = [
-          { wch: 5 }, { wch: 36 }, { wch: 24 }, { wch: 32 }, { wch: 20 }, { wch: 24 },
+          { wch: 5 }, { wch: 48 }, { wch: 24 }, { wch: 32 }, { wch: 20 }, { wch: 24 },
           { wch: 13 }, { wch: 10 }, { wch: 14 }, { wch: 26 }, { wch: 14 }, { wch: 24 },
-          { wch: 12 }, { wch: 16 }, { wch: 20 }, { wch: 18 }, { wch: 21 }
+          { wch: 12 }, { wch: 44 }, { wch: 20 }, { wch: 18 }, { wch: 21 }
         ];
         return ws;
       }
@@ -5659,15 +5675,41 @@
         return !msg;
       }
 
-      function getAllowedGrades(level) {
-        if (level === "Tiểu học") return ["Lớp 3", "Lớp 4", "Lớp 5"];
-        if (level === "THPT") return ["Lớp 10", "Lớp 11", "Lớp 12"];
-        return ["Lớp 6", "Lớp 7", "Lớp 8", "Lớp 9"];
+      function normalizeClassText(raw) {
+        return String(raw || "")
+          .toUpperCase()
+          .replace(/\s+/g, "")
+          .replace(/[^A-Z0-9._/-]/g, "")
+          .slice(0, 8);
+      }
+
+      function getGradeHintByLevel(level) {
+        if (level === "Tiểu học") return "Khối 3–5, ví dụ 4A2";
+        if (level === "THPT") return "Khối 10–12, ví dụ 11A3";
+        return "Khối 6–9, ví dụ 8A1";
+      }
+
+      function getGradeRangeByLevel(level) {
+        if (level === "Tiểu học") return { min: 3, max: 5, label: "3–5" };
+        if (level === "THPT") return { min: 10, max: 12, label: "10–12" };
+        return { min: 6, max: 9, label: "6–9" };
+      }
+
+      function validateClassValue(raw, level) {
+        const val = normalizeClassText(raw);
+        if (!val || !/^\d{1,2}[A-Z0-9._/-]{0,6}$/.test(val)) {
+          return "Nhập lớp bắt đầu bằng số khối, ví dụ 8A1";
+        }
+        const gradeNum = Number(val.match(/^(\d{1,2})/)[1]);
+        const range = getGradeRangeByLevel(level);
+        if (gradeNum < range.min || gradeNum > range.max) {
+          return `Lớp phải thuộc khối ${range.label} của cấp học đã chọn`;
+        }
+        return "";
       }
 
       function createDefaultBoardState(boardId) {
         const defaultLevel = boardId === "robotics" ? "THCS" : "Tiểu học";
-        const defaultGrade = getAllowedGrades(defaultLevel)[0];
         return {
           school: DEFAULT_SCHOOL,
           ward: DEFAULT_WARD,
@@ -5681,13 +5723,13 @@
           coachNote: "",
           capName: "",
           capDob: "",
-          capGrade: defaultGrade,
+          capGrade: "",
           capPhone: "",
           capEmail: "",
           capNote: "",
           members: [
-            { id: 1, name: "", dob: "", grade: defaultGrade, phone: "", email: "", note: "" },
-            { id: 2, name: "", dob: "", grade: defaultGrade, phone: "", email: "", note: "" }
+            { id: 1, name: "", dob: "", grade: "", phone: "", email: "", note: "" },
+            { id: 2, name: "", dob: "", grade: "", phone: "", email: "", note: "" }
           ],
           nextMemberId: 3,
           zaloJoined: false,
@@ -5793,7 +5835,7 @@
         st.coachNote = coachNote.value;
         st.capName = capName.value;
         st.capDob = capDobCtrl.getValue();
-        st.capGrade = capGrade.value;
+        st.capGrade = normalizeClassText(capGrade.value);
         st.capPhone = capPhone.value;
         st.capEmail = capEmail.value;
         st.capNote = capNote.value;
@@ -5818,12 +5860,12 @@
           regFormatDisplay.textContent = "Robotics · Hạng mục Nội bộ";
           regFormatDisplay.classList.add("is-cyan");
         } else if (lvl === "Tiểu học") {
-          regBoard.value = "Drone Soccer (Mô phỏng)";
-          regFormatDisplay.textContent = "Drone Soccer · Mô phỏng · Nội bộ";
+          regBoard.value = "Drone Soccer (Phần mềm mô phỏng – Vòng cơ sở)";
+          regFormatDisplay.textContent = "Drone Soccer · Phần mềm mô phỏng (Vòng cơ sở) · Nội bộ";
           regFormatDisplay.classList.remove("is-cyan");
         } else {
-          regBoard.value = "Drone Soccer (Thiết bị thật)";
-          regFormatDisplay.textContent = "Drone Soccer · Thiết bị thật · Nội bộ";
+          regBoard.value = "Drone Soccer (Phần mềm mô phỏng vòng cơ sở · Thiết bị thật CKTQ)";
+          regFormatDisplay.textContent = "Drone Soccer · Phần mềm mô phỏng (Vòng cơ sở) · Thiết bị thật (CKTQ) · Nội bộ";
           regFormatDisplay.classList.remove("is-cyan");
         }
       }
@@ -5831,7 +5873,7 @@
       function renderMemberCards() {
         const st = getActiveState();
         const lvl = activeRegBoard === "robotics" ? "THCS" : regLevel.value;
-        const grades = getAllowedGrades(lvl);
+        const gradeHint = getGradeHintByLevel(lvl);
         membersContainer.innerHTML = st.members.map((m, idx) => `
           <div class="member-box" data-mem-id="${m.id}">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -5851,10 +5893,9 @@
               </div>
               <div class="field-group">
                 <label class="field-label">Lớp <span class="req">*</span></label>
-                <select class="input-dark mem-grade">
-                  ${grades.map((g) => `<option value="${g}" ${m.grade === g ? "selected" : ""}>${g}</option>`).join("")}
-                </select>
-                <span class="error-msg"></span>
+                <input class="input-dark mem-grade" type="text" maxlength="8" autocapitalize="characters" value="${escapeHtml(m.grade || "")}" placeholder="Ví dụ: 8A1" />
+                <span class="mem-grade-hint" style="font-size:11.5px; color:var(--text-dim);">${gradeHint}</span>
+                <span class="error-msg err-mem-grade"></span>
               </div>
               <div class="field-group">
                 <label class="field-label">Số điện thoại <span class="req">*</span></label>
@@ -5882,6 +5923,8 @@
           const n = box.querySelector(".mem-name");
           const dobHost = box.querySelector(".mem-dob-host");
           const errDobEl = box.querySelector(".err-mem-dob");
+          const g = box.querySelector(".mem-grade");
+          const errGradeEl = box.querySelector(".err-mem-grade");
           const p = box.querySelector(".mem-phone");
           const em = box.querySelector(".mem-email");
           const noteEl = box.querySelector(".mem-note");
@@ -5904,10 +5947,22 @@
             resetSubmissionIdOnEdit();
             setFieldErr(n, box.querySelector(".err-mem-name"), item.name.trim() ? "" : "Nhập họ tên.");
           });
-          box.querySelector(".mem-grade").addEventListener("change", (e) => {
-            item.grade = e.target.value;
+          const handleMemberGradeChange = () => {
+            const norm = normalizeClassText(g.value);
+            if (g.value !== norm) g.value = norm;
+            item.grade = norm;
             resetSubmissionIdOnEdit();
-          });
+            const currentLvl = activeRegBoard === "robotics" ? "THCS" : regLevel.value;
+            setFieldErr(g, errGradeEl, validateClassValue(norm, currentLvl));
+          };
+          g.addEventListener("input", handleMemberGradeChange);
+          g.addEventListener("blur", handleMemberGradeChange);
+          if (item.grade) {
+            const normInit = normalizeClassText(item.grade);
+            g.value = normInit;
+            item.grade = normInit;
+            setFieldErr(g, errGradeEl, validateClassValue(normInit, lvl));
+          }
           p.addEventListener("input", (e) => {
             item.phone = e.target.value;
             resetSubmissionIdOnEdit();
@@ -5941,16 +5996,17 @@
         st.level = lvl;
         updateRegFormatDisplay();
 
-        const grades = getAllowedGrades(lvl);
-        const preferredCapGrade = grades.includes(st.capGrade) ? st.capGrade : grades[0];
-        capGrade.innerHTML = grades.map((g) => `<option value="${g}">${g}</option>`).join("");
-        capGrade.value = preferredCapGrade;
-        st.capGrade = preferredCapGrade;
+        const capGradeHintEl = document.getElementById("capGradeHint");
+        if (capGradeHintEl) capGradeHintEl.textContent = getGradeHintByLevel(lvl);
+        if (capGrade.value.trim()) {
+          const normCap = normalizeClassText(capGrade.value);
+          capGrade.value = normCap;
+          st.capGrade = normCap;
+          setFieldErr(capGrade, document.getElementById("err_capGrade"), validateClassValue(normCap, lvl));
+        } else {
+          setFieldErr(capGrade, document.getElementById("err_capGrade"), "");
+        }
 
-        st.members = st.members.map((m) => ({
-          ...m,
-          grade: grades.includes(m.grade) ? m.grade : grades[0]
-        }));
         renderMemberCards();
       }
 
@@ -6013,7 +6069,7 @@
           captain: {
             name: st.capName.trim(),
             dob: st.capDob.trim(),
-            class: st.capGrade,
+            class: normalizeClassText(st.capGrade),
             phone: st.capPhone.trim(),
             email: st.capEmail.trim(),
             note: st.capNote.trim()
@@ -6021,7 +6077,7 @@
           members: st.members.map((m) => ({
             name: m.name.trim(),
             dob: m.dob.trim(),
-            class: m.grade,
+            class: normalizeClassText(m.grade),
             phone: m.phone.trim(),
             email: m.email.trim(),
             note: (m.note || "").trim()
@@ -6035,7 +6091,7 @@
         const rec = buildRecordFromState(st);
         const boardLabel = activeRegBoard === "robotics"
           ? "Robotics · THCS · Nội bộ"
-          : `Drone Soccer · ${st.level} · ${st.level === "Tiểu học" ? "Mô phỏng" : "Thiết bị thật"} · Nội bộ`;
+          : `Drone Soccer · ${st.level} · ${st.level === "Tiểu học" ? "Phần mềm mô phỏng (Vòng cơ sở)" : "Phần mềm mô phỏng (Vòng cơ sở) · Thiết bị thật (CKTQ)"} · Nội bộ`;
         regPreviewBox.innerHTML = `
           <div class="reg-summary-item" style="border-color:rgba(34,211,238,0.34);">
             <strong style="color:var(--cyan);">Đội thi:</strong> ${escapeHtml(rec.teamName || "—")}
@@ -6126,6 +6182,7 @@
         coachNote.value = st.coachNote;
         capName.value = st.capName;
         capDobCtrl.setValue(st.capDob);
+        capGrade.value = normalizeClassText(st.capGrade);
         capPhone.value = st.capPhone;
         capEmail.value = st.capEmail;
         capNote.value = st.capNote;
@@ -6172,9 +6229,7 @@
       addMemberBtn.addEventListener("click", () => {
         const st = getActiveState();
         if (st.members.length >= 3) return;
-        const lvl = activeRegBoard === "robotics" ? "THCS" : regLevel.value;
-        const grades = getAllowedGrades(lvl);
-        st.members.push({ id: st.nextMemberId++, name: "", dob: "", grade: grades[0], phone: "", email: "", note: "" });
+        st.members.push({ id: st.nextMemberId++, name: "", dob: "", grade: "", phone: "", email: "", note: "" });
         resetSubmissionIdOnEdit();
         renderMemberCards();
       });
@@ -6228,6 +6283,15 @@
         });
       });
       attachLiveValidation("capName", "err_capName", (el) => el.value.trim() ? "" : "Vui lòng nhập họ tên đội trưởng.");
+      const handleCapGradeInput = () => {
+        const norm = normalizeClassText(capGrade.value);
+        if (capGrade.value !== norm) capGrade.value = norm;
+        getActiveState().capGrade = norm;
+        const currentLvl = activeRegBoard === "robotics" ? "THCS" : regLevel.value;
+        setFieldErr(capGrade, document.getElementById("err_capGrade"), validateClassValue(norm, currentLvl));
+      };
+      capGrade.addEventListener("input", handleCapGradeInput);
+      capGrade.addEventListener("blur", handleCapGradeInput);
       attachLiveValidation("capPhone", "err_capPhone", (el) => vnPhoneRe.test(el.value.trim()) ? "" : "SĐT Việt Nam phải gồm 10 số, bắt đầu bằng 0.");
       attachLiveValidation("capEmail", "err_capEmail", (el) => emailRe.test(el.value.trim()) ? "" : "Email không đúng định dạng.");
       regZaloJoined.addEventListener("change", (e) => {
@@ -6263,6 +6327,11 @@
             capName.value.trim() ? "" : "Vui lòng nhập họ tên đội trưởng.");
           ok &= setFieldErr(capDobCtrl.inputEl, document.getElementById("err_capDob"),
             isValidDateDDMMYYYY(capDobCtrl.getValue()) ? "" : "Ngày sinh không hợp lệ, nhập theo dạng dd/mm/yyyy");
+          const normCapGrade = normalizeClassText(capGrade.value);
+          capGrade.value = normCapGrade;
+          st.capGrade = normCapGrade;
+          ok &= setFieldErr(capGrade, document.getElementById("err_capGrade"),
+            validateClassValue(normCapGrade, st.level));
           ok &= setFieldErr(capPhone, document.getElementById("err_capPhone"),
             vnPhoneRe.test(capPhone.value.trim()) ? "" : "SĐT Việt Nam phải gồm 10 số, bắt đầu bằng 0.");
           ok &= setFieldErr(capEmail, document.getElementById("err_capEmail"),
@@ -6275,6 +6344,7 @@
           membersContainer.querySelectorAll(".member-box").forEach((box) => {
             const n = box.querySelector(".mem-name");
             const dobCtrl = box._dobCtrl;
+            const g = box.querySelector(".mem-grade");
             const p = box.querySelector(".mem-phone");
             const em = box.querySelector(".mem-email");
             const dobVal = dobCtrl ? dobCtrl.getValue() : "";
@@ -6288,9 +6358,16 @@
                 seenStudents.add(key);
               }
             }
+            const id = Number(box.dataset.memId);
+            const item = st.members.find((x) => x.id === id);
+            const normMemGrade = normalizeClassText(g ? g.value : "");
+            if (g) g.value = normMemGrade;
+            if (item) item.grade = normMemGrade;
             ok &= setFieldErr(n, box.querySelector(".err-mem-name"), nameErr);
             ok &= setFieldErr(dobCtrl ? dobCtrl.inputEl : null, box.querySelector(".err-mem-dob"),
               dobOk ? "" : "Ngày sinh không hợp lệ, nhập theo dạng dd/mm/yyyy");
+            ok &= setFieldErr(g, box.querySelector(".err-mem-grade"),
+              validateClassValue(normMemGrade, st.level));
             ok &= setFieldErr(p, box.querySelector(".err-mem-phone"), vnPhoneRe.test(p.value.trim()) ? "" : "SĐT 10 số bắt đầu bằng 0.");
             ok &= setFieldErr(em, box.querySelector(".err-mem-email"), emailRe.test(em.value.trim()) ? "" : "Email không hợp lệ.");
           });
