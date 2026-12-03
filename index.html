@@ -2352,7 +2352,7 @@
       margin-bottom: 24px;
     }
     @media (min-width: 640px) { .stepper-bar { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 900px) { .stepper-bar { grid-template-columns: repeat(6, 1fr); } }
+    @media (min-width: 900px) { .stepper-bar { grid-template-columns: repeat(5, 1fr); } }
     .stepper-step {
       text-align: center;
       padding: 10px 6px;
@@ -3032,18 +3032,14 @@
             </button>
             <button type="button" class="stepper-step" data-step-ind="3">
               <span class="stepper-step-tag">Mục C</span>
-              <span>Huấn luyện viên</span>
+              <span>Đội trưởng</span>
             </button>
             <button type="button" class="stepper-step" data-step-ind="4">
               <span class="stepper-step-tag">Mục D</span>
-              <span>Đội trưởng</span>
+              <span>Thành viên</span>
             </button>
             <button type="button" class="stepper-step" data-step-ind="5">
               <span class="stepper-step-tag">Mục E</span>
-              <span>Thành viên</span>
-            </button>
-            <button type="button" class="stepper-step" data-step-ind="6">
-              <span class="stepper-step-tag">Mục F</span>
               <span>Xác nhận &amp; gửi</span>
             </button>
           </div>
@@ -3123,43 +3119,9 @@
               </div>
             </div>
 
-            <!-- (C) HUẤN LUYỆN VIÊN / MENTOR (TỐI ĐA 1) -->
+            <!-- (C) ĐỘI TRƯỞNG -->
             <div class="reg-step" data-step="3" hidden>
-              <h3 style="margin:0 0 6px; color:var(--cyan);">C. Huấn luyện viên / Mentor (tối đa 1 người)</h3>
-              <p style="margin:0 0 14px; font-size:13px; color:var(--text-dim);">
-                Có thể để trống toàn bộ nếu đội chưa đăng ký HLV/Mentor. Nếu điền bất kỳ trường nào bên dưới, các trường Họ tên, Ngày sinh, Số điện thoại và Email là bắt buộc.
-              </p>
-              <div class="form-grid-2">
-                <div class="field-group">
-                  <label class="field-label" for="coachName">Họ và tên HLV/Mentor</label>
-                  <input class="input-dark" id="coachName" type="text" placeholder="Thầy/Cô/Phụ huynh..." />
-                  <span class="error-msg" id="err_coachName"></span>
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="coachDob">Ngày sinh (dd/mm/yyyy)</label>
-                  <div id="coachDobHost"></div>
-                  <span class="error-msg" id="err_coachDob"></span>
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="coachPhone">Số điện thoại</label>
-                  <input class="input-dark" id="coachPhone" type="tel" placeholder="09xxxxxxxx" />
-                  <span class="error-msg" id="err_coachPhone"></span>
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="coachEmail">Email</label>
-                  <input class="input-dark" id="coachEmail" type="email" placeholder="mentor@example.com" />
-                  <span class="error-msg" id="err_coachEmail"></span>
-                </div>
-                <div class="field-group" style="grid-column: 1 / -1;">
-                  <label class="field-label" for="coachNote">Ghi chú (tùy chọn)</label>
-                  <textarea class="input-dark" id="coachNote" rows="2" placeholder="Thông tin bổ sung về HLV/Mentor..."></textarea>
-                </div>
-              </div>
-            </div>
-
-            <!-- (D) ĐỘI TRƯỞNG -->
-            <div class="reg-step" data-step="4" hidden>
-              <h3 style="margin-top:0; color:var(--cyan);">D. Thông tin Đội trưởng</h3>
+              <h3 style="margin-top:0; color:var(--cyan);">C. Thông tin Đội trưởng</h3>
               <div class="form-grid-2">
                 <div class="field-group">
                   <label class="field-label" for="capName">Họ và tên <span class="req">*</span></label>
@@ -3194,11 +3156,11 @@
               </div>
             </div>
 
-            <!-- (E) THÀNH VIÊN (TỐI THIỂU 2, TỐI ĐA 3 NGOÀI ĐỘI TRƯỞNG) -->
-            <div class="reg-step" data-step="5" hidden>
+            <!-- (D) THÀNH VIÊN (TỐI THIỂU 2, TỐI ĐA 3 NGOÀI ĐỘI TRƯỞNG) -->
+            <div class="reg-step" data-step="4" hidden>
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
                 <div>
-                  <h3 style="margin:0; color:var(--cyan);">E. Thành viên đội thi (Tổng đội 3–4 HS)</h3>
+                  <h3 style="margin:0; color:var(--cyan);">D. Thành viên đội thi (Tổng đội 3–4 HS)</h3>
                   <p style="margin:2px 0 0; font-size:12px; color:var(--text-dim);">Tối thiểu 2 và tối đa 3 thành viên ngoài Đội trưởng. Tất cả thành viên phải cùng trường và cùng cấp học.</p>
                 </div>
                 <button type="button" id="addMemberBtn" class="btn btn-cyan" style="padding:8px 14px; font-size:12px;">+ Thêm thành viên</button>
@@ -3206,9 +3168,9 @@
               <div id="membersContainer"></div>
             </div>
 
-            <!-- (F) XÁC NHẬN VÀ GỬI -->
-            <div class="reg-step" data-step="6" hidden>
-              <h3 style="margin:0 0 12px; color:var(--cyan);">F. Xác nhận thông tin và gửi đăng ký</h3>
+            <!-- (E) XÁC NHẬN VÀ GỬI -->
+            <div class="reg-step" data-step="5" hidden>
+              <h3 style="margin:0 0 12px; color:var(--cyan);">E. Xác nhận thông tin và gửi đăng ký</h3>
               <div id="regPreviewBox" class="reg-summary-list" style="margin:0 0 16px; max-width:none;"></div>
 
               <label style="display:flex; align-items:flex-start; gap:10px; padding:14px; border-radius:14px; background:rgba(0,104,255,0.12); border:1px solid rgba(96,165,250,0.45); cursor:pointer; font-size:13.5px; font-weight:600;">
@@ -5633,10 +5595,6 @@
       const regLevelNote = document.getElementById("regLevelNote");
       const regFormatDisplay = document.getElementById("regFormatDisplay");
       const regBoard = document.getElementById("regBoard");
-      const coachName = document.getElementById("coachName");
-      const coachPhone = document.getElementById("coachPhone");
-      const coachEmail = document.getElementById("coachEmail");
-      const coachNote = document.getElementById("coachNote");
       const capName = document.getElementById("capName");
       const capGrade = document.getElementById("capGrade");
       const capPhone = document.getElementById("capPhone");
@@ -5702,11 +5660,6 @@
           province: DEFAULT_PROVINCE,
           level: defaultLevel,
           teamName: "",
-          coachName: "",
-          coachDob: "",
-          coachPhone: "",
-          coachEmail: "",
-          coachNote: "",
           capName: "",
           capDob: "",
           capGrade: "",
@@ -5746,16 +5699,6 @@
         regRetryBtn.hidden = true;
       }
 
-      const coachDobCtrl = mountDateInput(document.getElementById("coachDobHost"), {
-        id: "coachDob",
-        onValueChange: (val) => {
-          getActiveState().coachDob = val;
-          resetSubmissionIdOnEdit();
-          validateCoachLive();
-        },
-        onBlurValidate: () => validateCoachLive()
-      });
-
       const capDobCtrl = mountDateInput(document.getElementById("capDobHost"), {
         id: "capDob",
         onValueChange: (val) => {
@@ -5776,37 +5719,6 @@
         }
       });
 
-      function hasAnyCoachData(st) {
-        return Boolean(
-          st.coachName.trim() ||
-          st.coachDob.trim() ||
-          st.coachPhone.trim() ||
-          st.coachEmail.trim() ||
-          st.coachNote.trim()
-        );
-      }
-
-      function validateCoachLive() {
-        const st = getActiveState();
-        if (!hasAnyCoachData(st)) {
-          setFieldErr(coachName, document.getElementById("err_coachName"), "");
-          setFieldErr(coachDobCtrl.inputEl, document.getElementById("err_coachDob"), "");
-          setFieldErr(coachPhone, document.getElementById("err_coachPhone"), "");
-          setFieldErr(coachEmail, document.getElementById("err_coachEmail"), "");
-          return true;
-        }
-        let ok = true;
-        ok &= setFieldErr(coachName, document.getElementById("err_coachName"),
-          st.coachName.trim() ? "" : "Vui lòng nhập họ tên HLV/Mentor.");
-        ok &= setFieldErr(coachDobCtrl.inputEl, document.getElementById("err_coachDob"),
-          isValidDateDDMMYYYY(st.coachDob) ? "" : "Ngày sinh không hợp lệ, nhập theo dạng dd/mm/yyyy");
-        ok &= setFieldErr(coachPhone, document.getElementById("err_coachPhone"),
-          vnPhoneRe.test(st.coachPhone.trim()) ? "" : "SĐT Việt Nam phải gồm 10 số, bắt đầu bằng 0.");
-        ok &= setFieldErr(coachEmail, document.getElementById("err_coachEmail"),
-          emailRe.test(st.coachEmail.trim()) ? "" : "Email không đúng định dạng.");
-        return Boolean(ok);
-      }
-
       function saveDomToActiveState() {
         const st = getActiveState();
         st.school = regSchool.value;
@@ -5814,11 +5726,6 @@
         st.province = regProvince.value;
         st.level = activeRegBoard === "robotics" ? "THCS" : regLevel.value;
         st.teamName = regTeamName.value;
-        st.coachName = coachName.value;
-        st.coachDob = coachDobCtrl.getValue();
-        st.coachPhone = coachPhone.value;
-        st.coachEmail = coachEmail.value;
-        st.coachNote = coachNote.value;
         st.capName = capName.value;
         st.capDob = capDobCtrl.getValue();
         st.capGrade = normalizeClassText(capGrade.value);
@@ -6012,12 +5919,6 @@
               ${record.mentor.note ? `<div style="color:var(--text-dim); margin-top:3px;">Ghi chú: ${escapeHtml(record.mentor.note)}</div>` : ""}
             </div>
           `);
-        } else {
-          rows.push(`
-            <div class="reg-summary-item">
-              <strong style="color:var(--text-dim);">Huấn luyện viên (Mentor):</strong> Không đăng ký
-            </div>
-          `);
         }
         if (record.captain) {
           rows.push(`
@@ -6041,15 +5942,6 @@
       }
 
       function buildRecordFromState(st) {
-        const mentor = hasAnyCoachData(st)
-          ? {
-              name: st.coachName.trim(),
-              dob: st.coachDob.trim(),
-              phone: st.coachPhone.trim(),
-              email: st.coachEmail.trim(),
-              note: st.coachNote.trim()
-            }
-          : null;
         return {
           board: activeRegBoard,
           level: st.level,
@@ -6057,7 +5949,7 @@
           school: st.school.trim(),
           ward: st.ward.trim(),
           province: st.province.trim(),
-          mentor,
+          mentor: null,
           captain: {
             name: st.capName.trim(),
             dob: st.capDob.trim(),
@@ -6109,9 +6001,9 @@
           ind.classList.toggle("done", n < st.step);
         });
         regPrevBtn.hidden = st.step === 1;
-        regNextBtn.hidden = st.step === 6;
-        regSubmitBtn.hidden = st.step !== 6;
-        if (st.step === 6) {
+        regNextBtn.hidden = st.step === 5;
+        regSubmitBtn.hidden = st.step !== 5;
+        if (st.step === 5) {
           renderStepPreview();
         }
       }
@@ -6167,11 +6059,6 @@
         regLevel.value = activeRegBoard === "robotics" ? "THCS" : st.level;
         regTeamName.value = st.teamName;
         teamNameCounter.textContent = `${st.teamName.length} / 40`;
-        coachName.value = st.coachName;
-        coachDobCtrl.setValue(st.coachDob);
-        coachPhone.value = st.coachPhone;
-        coachEmail.value = st.coachEmail;
-        coachNote.value = st.coachNote;
         capName.value = st.capName;
         capDobCtrl.setValue(st.capDob);
         capGrade.value = normalizeClassText(st.capGrade);
@@ -6236,7 +6123,7 @@
         teamNameCounter.textContent = `${regTeamName.value.length} / 40`;
       });
 
-      [regSchool, regWard, regProvince, regTeamName, coachName, coachPhone, coachEmail, coachNote, capName, capGrade, capPhone, capEmail, capNote].forEach((el) => {
+      [regSchool, regWard, regProvince, regTeamName, capName, capGrade, capPhone, capEmail, capNote].forEach((el) => {
         el.addEventListener("input", () => {
           saveDomToActiveState();
           resetSubmissionIdOnEdit();
@@ -6268,12 +6155,6 @@
       attachLiveValidation("regSchool", "err_regSchool", (el) => el.value.trim() ? "" : "Vui lòng nhập tên trường.");
       attachLiveValidation("regWard", "err_regWard", (el) => el.value.trim() ? "" : "Vui lòng nhập xã/phường.");
       attachLiveValidation("regProvince", "err_regProvince", (el) => el.value.trim() ? "" : "Vui lòng nhập tỉnh/thành phố.");
-      [coachName, coachPhone, coachEmail, coachNote].forEach((el) => {
-        el.addEventListener("input", () => {
-          saveDomToActiveState();
-          validateCoachLive();
-        });
-      });
       attachLiveValidation("capName", "err_capName", (el) => el.value.trim() ? "" : "Vui lòng nhập họ tên đội trưởng.");
       const handleCapGradeInput = () => {
         const norm = normalizeClassText(capGrade.value);
@@ -6313,8 +6194,6 @@
           ok &= setFieldErr(regProvince, document.getElementById("err_regProvince"),
             regProvince.value.trim() ? "" : "Vui lòng nhập tỉnh/thành phố.");
         } else if (stepNum === 3) {
-          ok &= validateCoachLive();
-        } else if (stepNum === 4) {
           ok &= setFieldErr(capName, document.getElementById("err_capName"),
             capName.value.trim() ? "" : "Vui lòng nhập họ tên đội trưởng.");
           ok &= setFieldErr(capDobCtrl.inputEl, document.getElementById("err_capDob"),
@@ -6328,7 +6207,7 @@
             vnPhoneRe.test(capPhone.value.trim()) ? "" : "SĐT Việt Nam phải gồm 10 số, bắt đầu bằng 0.");
           ok &= setFieldErr(capEmail, document.getElementById("err_capEmail"),
             emailRe.test(capEmail.value.trim()) ? "" : "Email không đúng định dạng.");
-        } else if (stepNum === 5) {
+        } else if (stepNum === 4) {
           const seenStudents = new Set();
           if (st.capName.trim() && isValidDateDDMMYYYY(st.capDob)) {
             seenStudents.add(normalizeStudentKey(st.capName, st.capDob));
@@ -6363,7 +6242,7 @@
             ok &= setFieldErr(p, box.querySelector(".err-mem-phone"), vnPhoneRe.test(p.value.trim()) ? "" : "SĐT 10 số bắt đầu bằng 0.");
             ok &= setFieldErr(em, box.querySelector(".err-mem-email"), emailRe.test(em.value.trim()) ? "" : "Email không hợp lệ.");
           });
-        } else if (stepNum === 6) {
+        } else if (stepNum === 5) {
           const zaloOk = regZaloJoined.checked;
           document.getElementById("err_regZaloJoined").textContent = zaloOk ? "" : "Vui lòng xác nhận đội đã tham gia nhóm Zalo của bảng này.";
           ok &= zaloOk;
@@ -6394,7 +6273,7 @@
 
       regNextBtn.addEventListener("click", () => {
         const st = getActiveState();
-        if (validateRegStep(st.step)) showRegStep(Math.min(6, st.step + 1));
+        if (validateRegStep(st.step)) showRegStep(Math.min(5, st.step + 1));
       });
       regPrevBtn.addEventListener("click", () => {
         const st = getActiveState();
@@ -6403,7 +6282,7 @@
 
       async function performRegistrationSubmit() {
         const st = getActiveState();
-        for (let s = 1; s <= 6; s += 1) {
+        for (let s = 1; s <= 5; s += 1) {
           if (!validateRegStep(s)) {
             showRegStep(s);
             return;
